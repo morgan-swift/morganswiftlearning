@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Netflix videos · Morgan Swift</title>
+<meta name="description" content="Launch, training and hype videos Morgan Swift made for Netflix studio tools.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316213a'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%23c8691f'%3EMS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #eceff4; --surface: #ffffff; --ink: #16213a; --muted: #5a6479; --faint: #9aa2b3; --rule: #d5dae4;
+  --accent: #c8691f; --accent-soft: #f6e3d0; --accent-ink: #8f4710;
+  --stage: #161d30; --stage-2: #222b45; --stage-ink: #f3f1ec; --stage-muted: #a8b0c4;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0d1220; --surface: #151c2d; --ink: #e8ebf2; --muted: #9ba4b9; --faint: #5d6780; --rule: #273049;
+  --accent: #ec9a52; --accent-soft: #3a2a1c; --accent-ink: #f6c08e; --stage: #0a0f1c; --stage-2: #18213a; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+
+.app { max-width: 1180px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-left, 0px)) 32px; display: grid; gap: 14px; }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 20px; }
+.name { font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: clamp(26px, 3.4vw, 38px); line-height: 1; letter-spacing: -0.5px; margin: 0; }
+.role { font-family: var(--font-display); font-weight: 600; color: var(--accent-ink); font-size: 16px; }
+.lede { color: var(--muted); margin: 6px 0 0; font-size: 14px; max-width: 62ch; }
+.back { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--rule); border-radius: 999px; padding: 5px 12px; font-weight: 600; font-size: 13px; text-decoration: none; white-space: nowrap; }
+.back:hover { border-color: var(--accent); }
+
+.main { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 18px; align-items: start; }
+.left { display: grid; gap: 12px; }
+.stage { background: radial-gradient(ellipse 70% 60% at 50% 45%, var(--stage-2), var(--stage) 75%); border-radius: 20px; padding: 14px; display: grid; gap: 10px; }
+.slate { display: flex; gap: 6px 12px; align-items: center; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.6px; color: var(--stage-muted); text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+.slate b { color: var(--stage-ink); font-weight: 500; }
+.rec { width: 8px; height: 8px; border-radius: 50%; background: #e05a47; flex: none; }
+.screen { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 16px 36px rgba(0,0,0,.45); }
+.screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: #000 center / cover no-repeat; }
+.poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.45)); }
+.bigplay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1; display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #1b1206; border-radius: 999px; padding: 12px 22px 12px 18px; font-weight: 700; font-size: 15px; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.bigplay svg { width: 18px; height: 18px; }
+
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 20px; padding: 18px 20px; display: grid; gap: 12px; }
+.card h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.15; letter-spacing: -0.2px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: .5px; text-transform: uppercase; background: var(--accent-soft); color: var(--accent-ink); border-radius: 999px; padding: 3px 10px; }
+.tag.plain { background: var(--bg); color: var(--muted); }
+.card p { margin: 0; }
+.facts { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px 14px; margin: 0; font-size: 14px; }
+.facts dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.facts dd { margin: 0; }
+
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; position: sticky; top: 16px; }
+.panel h3 { margin: 0; padding: 12px 16px; font-family: var(--font-mono); font-weight: 500; font-size: 11.5px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--rule); }
+.menu { display: flex; flex-direction: column; gap: 6px; padding: 10px; }
+.item { width: 100%; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; text-align: left; background: var(--bg); border: 1.5px solid transparent; border-radius: 12px; padding: 6px; transition: border-color .15s; }
+.item:hover { border-color: var(--accent); }
+.item[aria-current="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; background: #000 center / cover no-repeat; }
+.thumb .d { position: absolute; right: 4px; bottom: 4px; font-family: var(--font-mono); font-size: 10.5px; background: rgba(0,0,0,.75); color: #fff; border-radius: 4px; padding: 0 4px; }
+.item .t { display: block; font-family: var(--font-display); font-weight: 700; font-size: 14px; line-height: 1.2; }
+.item .m { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.top .t::before { content: "★ "; color: var(--accent); }
+.foot { padding: 10px 14px 14px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rule); }
+
+@media (max-width: 880px) {
+  .main { grid-template-columns: minmax(0, 1fr); }
+  .panel { position: static; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .facts dd { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1 class="name">Morgan Swift</h1>
+      <div class="role">Videos I made at Netflix</div>
+      <p class="lede">Launch, training and hype videos for Netflix studio tools. I wrote, directed, voiced or hosted each one. My strongest three are at the top.</p>
+    </div>
+    <a class="back" href="../">← Back to my portfolio</a>
+  </header>
+
+  <div class="main">
+    <div class="left">
+      <div class="stage">
+        <div class="slate"><span class="rec"></span><span>Video <b id="num">01</b></span><span>Netflix</span><span id="slateType"></span></div>
+        <div class="screen" id="screen"></div>
+      </div>
+      <article class="card" aria-live="polite">
+        <div class="tags" id="tags"></div>
+        <h2 id="title"></h2>
+        <p id="summary"></p>
+        <dl class="facts" id="facts"></dl>
+      </article>
+    </div>
+
+    <aside class="panel">
+      <h3>Choose a video</h3>
+      <div class="menu" id="menu"></div>
+      <div class="foot">Videos play here through YouTube. They're unlisted, so they don't show up in YouTube search.</div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const VIDEOS = [
+  { id: "TcdEYbqVY0k", title: "Workshop Portal", dur: "1:42", type: "Launch video", top: true,
+    summary: "Workshop Portal became the new home for Netflix Animation artists to submit work for review and approval. This video played on screens at the launch party, then went out to the studio in an email campaign.",
+    audience: "Netflix Animation artists", role: "Wrote, directed and voiced",
+    result: "About 100 people came to the launch. New productions adopted Workshop Portal strongly, and some shows already in production switched over." },
+  { id: "AL3WBc88HTY", title: "Partner Delivery Pipeline", dur: "4:14", type: "Training", top: true,
+    summary: "Training for the outside vendors and VFX partners who deliver work to Netflix Animation. The video was one part of a blended rollout, alongside job aids and eLearnings.",
+    audience: "Vendor and VFX partners", role: "Wrote, directed and voiced",
+    result: "The pipeline was adopted on every Netflix Animation production at the time." },
+  { id: "8TyfIhObn4g", title: "Asset Spotting Hype", dur: "0:50", type: "Pre-launch hype", top: true,
+    summary: "Asset Spotting helped coordinators and artists go through animatics and flag the assets that needed to be designed. This teaser let people know the tool was coming.",
+    audience: "Coordinators and artists", role: "Wrote, directed and voiced",
+    result: "Brought in a strong group of beta testers and early adopters." },
+  { id: "oz1miepvZPI", title: "Asset Spotting Testimonial", dur: "4:30", type: "Testimonial",
+    summary: "A coordinator talks about using Asset Spotting. The video also introduced the Animation Studio Technology team to the rest of Netflix Animation.",
+    audience: "Netflix Animation", role: "Interviewed and directed" },
+  { id: "gsmbZsyiTqE", title: "Slate Manager and Production Center", dur: "3:42", type: "Training",
+    summary: "Two tools for tracking a production's timeline and deliverables: Production Center for the show side, and Slate Manager for Netflix employees.",
+    audience: "Show teams and Netflix employees", role: "Wrote and presented on camera" },
+  { id: "rNhPcsOvqxo", title: "Slate Manager Casting Tools", dur: "6:02", type: "Training",
+    summary: "How to use Slate Manager's casting tools while staffing up a show.",
+    audience: "Producers staffing a show", role: "Wrote and presented on camera" },
+  { id: "I5pyb_1ZzLs", title: "Maya SGTK", dur: "1:10", type: "Hype + training",
+    summary: "Part hype, part how-to for the ShotGrid Toolkit (SGTK) integration in Maya.",
+    audience: "Artists, coordinators and animators working in Maya", role: "Wrote, directed and voiced" },
+  { id: "JDlT-oSwMwU", title: "Animation Connect", dur: "0:49", type: "Pre-launch hype",
+    summary: "Animation Connect helped Netflix keep great talent by finding people their next gig on a Netflix show. It was one of the first tools from Netflix Animation Studio Technology, and this was an early hype video letting everyone know it was coming.",
+    audience: "Talent and shows", role: "Wrote, directed and voiced" },
+  { id: "qNNqfMGmozQ", title: "Solutions and Integrations", dur: "1:08", type: "Team pitch",
+    summary: "A pitch for the Netflix team that helps people build their own tools. It was aimed at anyone running a low-code or no-code tool, such as something built in Airtable or Tableau.",
+    audience: "Netflix employees with low-code and no-code tools", role: "Wrote, directed and voiced" }
+];
+
+const $ = id => document.getElementById(id);
+const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let current = 0;
+
+function poster(i) {
+  const v = VIDEOS[i];
+  $("screen").innerHTML = `<button class="poster" style="background-image:url('${thumb(v.id)}')" aria-label="Play ${esc(v.title)}">
+    <span class="bigplay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Play · ${v.dur}</span></button>`;
+  $("screen").firstElementChild.onclick = () => play(i);
+}
+function play(i) {
+  const v = VIDEOS[i];
+  $("screen").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+    title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+}
+function show(i, autoplay) {
+  current = i;
+  const v = VIDEOS[i];
+  $("num").textContent = String(i + 1).padStart(2, "0");
+  $("slateType").textContent = v.type;
+  $("title").textContent = v.title;
+  $("summary").textContent = v.summary;
+  $("tags").innerHTML = (v.top ? `<span class="tag">Top pick</span>` : "") + `<span class="tag plain">${esc(v.type)}</span><span class="tag plain">${v.dur}</span>`;
+  const rows = [["For", v.audience], ["My role", v.role]];
+  if (v.result) rows.push(["Result", v.result]);
+  $("facts").innerHTML = rows.map(([k, val]) => `<dt>${k}</dt><dd>${esc(val)}</dd>`).join("");
+  document.querySelectorAll(".item").forEach((b, n) => b.setAttribute("aria-current", n === i ? "true" : "false"));
+  autoplay ? play(i) : poster(i);
+  try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
+}
+
+$("menu").innerHTML = VIDEOS.map((v, i) => `<button class="item${v.top ? " top" : ""}" type="button" data-i="${i}">
+  <span class="thumb" style="background-image:url('${thumb(v.id)}')"><span class="d">${v.dur}</span></span>
+  <span><span class="t">${esc(v.title)}</span><span class="m">${esc(v.type)} · ${esc(v.role)}</span></span></button>`).join("");
+document.querySelectorAll(".item").forEach(b => b.onclick = () => {
+  show(+b.dataset.i, true);
+  if (window.matchMedia("(max-width: 880px)").matches) $("screen").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+const start = parseInt(location.hash.slice(1), 10);
+show(start >= 1 && start <= VIDEOS.length ? start - 1 : 0, false);
+</script>
+</body>
+</html>
