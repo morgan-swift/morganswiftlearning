@@ -135,6 +135,25 @@ header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content:
   .menu { overflow: visible; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Intro video card (top right): a real-me thumbnail that plays the YouTube intro */
+.intro-card { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); background: var(--surface);
+  border: 1.5px solid var(--rule); border-radius: 16px; padding: 6px 16px 6px 6px; box-shadow: 0 1px 2px rgba(26,26,45,.05); transition: border-color .15s, transform .15s; }
+.intro-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.intro-thumb { position: relative; width: 160px; aspect-ratio: 16 / 9; border-radius: 11px; overflow: hidden; flex: none; background: #1a1b4b; }
+.intro-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.intro-thumb .yt-play { position: absolute; left: 8px; bottom: 8px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent); color: #fff; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+.intro-thumb .yt-play svg { width: 14px; height: 14px; margin-left: 2px; }
+.intro-text b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 16px; letter-spacing: -0.2px; line-height: 1.2; }
+.intro-text span { display: block; font-size: 12.5px; color: var(--muted); }
+.yt-modal { position: fixed; inset: 0; background: rgba(12,13,36,.82); display: grid; place-items: center; z-index: 50; padding: 20px; }
+.yt-box { position: relative; width: min(960px, 100%); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+.yt-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+.yt-close { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: 16px; width: 42px; height: 42px; border-radius: 50%; border: 0;
+  background: #fff; color: var(--ink); font-size: 22px; line-height: 1; display: grid; place-items: center; z-index: 51; }
+header:has(> .intro-card) { align-items: center; }
+@media (max-width: 880px) { header > .intro-card { width: 100%; margin-top: 10px; } }
 </style>
 <style>
 /* Affirm-inspired theme: white space, deep navy stage, signature violet accent, light-weight grotesk headline.
@@ -189,7 +208,10 @@ body { background: var(--bg); color: var(--ink); }
       <h1 class="name">Morgan Swift</h1>
       <div class="role">GTM Enablement · Learning Experience Design</div>
     </div>
-    
+    <a class="intro-card" id="introCard" href="https://youtu.be/PmZ0hj7Hv04" target="_blank" rel="noopener" aria-label="Watch Morgan's intro video (the real me) on YouTube">
+      <span class="intro-thumb"><img src="intro-real-thumb.jpg" alt="" width="160" height="90"><span class="yt-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span>
+      <span class="intro-text"><b>Meet the real Morgan</b><span>My intro video · no avatar</span></span>
+    </a>
   </header>
 
   <section class="main" aria-label="Career stories">
@@ -335,5 +357,27 @@ if (/[?&]debug\b/.test(location.search)) {
 }
 </script>
 
+<div class="yt-modal" id="ytModal" hidden role="dialog" aria-modal="true" aria-label="Morgan's intro video">
+  <button class="yt-close" id="ytClose" type="button" aria-label="Close video">×</button>
+  <div class="yt-box" id="ytBox"></div>
+</div>
+
+<script>
+// Intro card: on the public site, play the YouTube intro in an overlay; inside Claude, the link opens YouTube in a new tab.
+(() => {
+  const card = document.getElementById("introCard"), modal = document.getElementById("ytModal"), box = document.getElementById("ytBox");
+  const close = () => { modal.hidden = true; box.innerHTML = ""; card.focus(); };
+  card.addEventListener("click", (e) => {
+    if (window.claude) return;
+    e.preventDefault();
+    const v = document.getElementById("vid"); if (v && !v.paused) v.pause();
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/PmZ0hj7Hv04?autoplay=1&rel=0&playsinline=1" title="Morgan Swift intro video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    modal.hidden = false; document.getElementById("ytClose").focus();
+  });
+  document.getElementById("ytClose").addEventListener("click", close);
+  modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
+})();
+</script>
 </body>
 </html>
