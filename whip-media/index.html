@@ -377,5 +377,19 @@ if (/[?&]debug\b/.test(location.search)) {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
 })();
 </script>
+<script>
+// Visit alert: emails Morgan when the public page is opened. Opening the page once with ?me=1 turns it off for that browser (?me=0 turns it back on).
+(() => {
+  if (location.hostname !== "morgan-swift.github.io") return;
+  const q = new URLSearchParams(location.search), me = q.get("me");
+  try {
+    if (me === "1") localStorage.setItem("skipVisitAlert", "1");
+    if (me === "0") localStorage.removeItem("skipVisitAlert");
+    if (localStorage.getItem("skipVisitAlert")) return;
+  } catch (e) {}
+  if (me === "1") return;
+  fetch("https://script.google.com/macros/s/AKfycbyB7xPA9vPUPYXiVuI7qu0hBSALEgKaPqF7vAc-TYQJCnRVzDqsgM9SqJ5n4RbXXydL/exec?v=" + encodeURIComponent(q.get("v") || ""), { method: "POST", mode: "no-cors", keepalive: true }).catch(() => {});
+})();
+</script>
 </body>
 </html>
