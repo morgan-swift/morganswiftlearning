@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Morgan Swift for Microsoft</title>
+<meta name="claude:search" content="An interactive, narrated career portfolio. An animated avatar tells short stories about launches, AI adoption, field enablement and sales. Visitors pick a story from a list, watch it play, see which part of the job it matches, and download a resume. A personal portfolio site, like a video resume.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Morgan Swift's career stories for the GTM Manager, AI Business Solutions Programs role.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#eef5fc;--ink:#14202e;--mut:#53616f;--rule:#d8e1ea;--acc:#0f62b0;--deep:#0b2f55;--gold:#c4903f;
+--d:"Inter Tight","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+button{font:inherit;color:inherit;cursor:pointer}a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--soft)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;padding-block:30px 26px}
+h1{font:300 clamp(38px,6vw,60px)/1.02 var(--d);letter-spacing:-1.5px;margin:0}
+.role{font:500 20px/1.3 var(--d);color:var(--acc);margin:8px 0 0}
+.lede{margin:10px 0 0;max-width:60ch;color:var(--mut)}
+.for{font-size:14px;color:var(--deep);font-weight:600;margin:0}
+</style>
+<header><div class="wrap">
+  <div>
+    <h1>Morgan Swift</h1>
+    <p class="role">GTM programs, field enablement and AI adoption</p>
+    <p class="lede">Short stories about launches I've run, AI I've helped people adopt, and what I learned from carrying a quota.</p>
+  </div>
+  <p class="for">Prepared for Microsoft<br>GTM Manager, AI Business Solutions Programs</p>
+</div></header>
+
+<style>
+main.wrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;padding-block:26px 40px;align-items:start}
+.player{position:sticky;top:20px}
+.screen{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--gold)}
+video{width:100%;height:100%;object-fit:cover;display:block}
+.big{position:absolute;left:50%;top:72%;transform:translate(-50%,-50%);border:0;border-radius:99px;background:var(--acc);color:#fff;font-weight:600;min-height:50px;padding:0 24px;white-space:nowrap;box-shadow:0 6px 22px #0006}
+.bar{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:10px}
+.bar button{width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.bar svg{width:18px;height:18px;fill:currentColor}
+.bar input{width:100%;height:44px;accent-color:var(--acc);margin:0}
+.bar span{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+h2{font:500 24px/1.2 var(--d);margin:0 0 12px}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.list li{border-bottom:1px solid var(--rule)}
+.s{width:100%;background:none;border:0;text-align:left;padding:13px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;min-height:56px}
+.s:hover{background:var(--soft)}
+.s b{font:600 18px/1.25 var(--d)}
+.s small{font-size:14px;color:var(--mut);grid-column:1}
+.s time{font-size:14px;color:var(--mut);grid-row:1;grid-column:2;justify-self:end;font-variant-numeric:tabular-nums}
+li.on{background:var(--soft)}li.on .s b{color:var(--acc)}
+.more{padding:0 12px 16px}
+.more p{margin:0 0 8px;max-width:66ch}
+.more .fit{color:var(--deep)}
+.nums{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0;padding:0;list-style:none;font-weight:600;font-size:15px}
+.nums li{border:0}
+footer{background:var(--deep);color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;padding-block:26px}
+footer h2{flex-basis:100%;margin:0}
+footer a,footer button{color:#fff}
+footer button{background:#fff;color:var(--deep);border:0;border-radius:99px;min-height:46px;padding:0 22px;font-weight:600}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+footer small{flex-basis:100%;font-size:14px;color:#c6d8ea}
+@media(max-width:820px){header .wrap,main.wrap{grid-template-columns:minmax(0,1fr)}header .wrap{padding-block:22px}.player{position:static;width:min(300px,100%);margin:0 auto;scroll-margin-top:12px}}
+</style>
+<main class="wrap">
+  <section class="player" id="player" aria-label="Story player">
+    <div class="screen">
+      <video id="v" playsinline preload="metadata" poster="poster.jpg"></video>
+      <button class="big" id="big" type="button">Meet Morgan</button>
+    </div>
+    <div class="bar"><button id="pp" type="button" aria-label="Play"></button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in story"><span id="tc">0:00</span></div>
+  </section>
+  <section><h2>Pick a story</h2><ul class="list" id="list"></ul></section>
+</main>
+<footer><div class="wrap">
+  <h2>Let's talk</h2>
+  <button id="res" type="button">Download resume</button>
+  <a href="https://www.linkedin.com/in/morgan-swift/" target="_blank" rel="noopener">LinkedIn</a>
+  <a href="https://youtube.com/playlist?list=PLbCz9GgTkkVg&amp;si=TJ4phtjYbZmU_Zvb" target="_blank" rel="noopener">My Netflix videos</a>
+  <span>morganswift@gmail.com</span>
+  <small id="msg" role="status"></small>
+  <small>The avatar and voice are AI-generated versions of me, made with HeyGen, ElevenLabs and Claude. The stories are real. This is my own site, not a Microsoft page.</small>
+</div></footer>
+
+<script>
+{
+const S=[
+{t:"Meet Morgan",m:"Start here",d:31,v:"video/ms-intro.mp4",
+ fit:"I've run launches, and I've led and carried quota on sales teams.",n:["25+ application rollouts","5 companies through AI adoption","2 director roles"]},
+{t:"Why a GTM role",m:"Why I'm here",d:44.5,v:"video/ms-why.mp4",
+ fit:"Launches, sales and enablement, in one job.",n:["20-year career","Every side of a launch"]},
+{t:"25+ launches, from requirements to rollout",m:"Netflix, 2021 to 2025",d:39.6,v:"video/ms-launches.mp4",
+ fit:"Launch planning, change management and enablement, with a feedback loop that fed the roadmap.",n:["25+ tools launched","90+ tools in one feedback loop","3,000+ pieces of feedback in year one"]},
+{t:"Getting Hollywood studios to say yes to AI",m:"Box, 2025 to 2026",d:41.3,v:"video/ms-studios-ai.mp4",
+ fit:"AI adoption, with blockers cleared across legal, security and the business.",n:["5 studios and agencies signed","30+ user interviews","Pilots before wider rollout"]},
+{t:"From 2 AI agents to 50+ requests",m:"Box, The TEAM, 2026",d:41.9,v:"video/ms-ai-agents.mp4",
+ fit:"Customer outcomes from AI agents, through training built around their own work.",n:["2 agents to a 50+ request backlog","Repeated for East Coast and London"]},
+{t:"One feedback program, a dozen product managers",m:"Netflix, UserVoice, 2024",d:37.5,v:"video/ms-feedback.mp4",
+ fit:"Aligning contributors without authority, with trackers and field feedback.",n:["12+ product managers","6-month rollout","3,000+ pieces of feedback"]},
+{t:"Landing a tool in Japan, Korea and Thailand",m:"Netflix, 2024",d:44.3,v:"video/ms-regions.mp4",
+ fit:"Working with regional teams so a program lands in each one.",n:["3 regions adopted it","4 languages","Still in use"]},
+{t:"A launch people showed up for",m:"Netflix, Workshop Portal, 2022",d:36.3,v:"video/ms-workshop-portal.mp4",
+ fit:"Launch planning, awareness and adoption.",n:["About 100 people came","Strong adoption by new productions"]},
+{t:"Turning one deal into a sales playbook",m:"Paladin, 2019 to 2021",d:35.8,v:"video/ms-sales-playbook.mp4",
+ fit:"Seller guidance from someone who has led a sales team.",n:["Case study and ROI model","Helped sign FaZe Clan"]},
+{t:"Teaching new hires to find answers with AI",m:"Box, 2025",d:36.5,v:"video/ms-onboarding.mp4",
+ fit:"A better process for field teams, with AI built in.",n:["About a dozen new CSMs","Process still in use"]},
+{t:"Let's keep talking",m:"Resume, LinkedIn, Netflix videos",d:13.4,v:"video/ms-closing.mp4",
+ fit:"Links are at the bottom of the page.",n:[]}
+];
+const $=i=>document.getElementById(i),v=$("v"),f=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const P='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',Z='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+let cur=0;
+function list(){
+  $("list").innerHTML=S.map((s,i)=>`<li class="${i===cur?"on":""}"><button class="s" type="button" data-i="${i}" aria-expanded="${i===cur}"><b>${s.t}</b><time>${s.d?f(s.d):""}</time><small>${s.m}</small></button>${i===cur?`<div class="more"><p class="fit">${s.fit}</p>${s.n.length?`<ul class="nums">${s.n.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`:""}</li>`).join("");
+}
+function load(){const s=S[cur];v.pause();v.src=s.v;if(cur)v.removeAttribute("poster");
+  $("big").hidden=false;$("big").textContent=cur?"Play":"Meet Morgan";$("tc").textContent=f(s.d);$("seek").value=0;icon()}
+const play=()=>v.play().catch(()=>{$("big").hidden=false});
+const icon=()=>{$("pp").innerHTML=v.paused?P:Z;$("pp").setAttribute("aria-label",v.paused?"Play":"Pause");if(!v.paused)$("big").hidden=true};
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest(".s");if(!b)return;cur=+b.dataset.i;load();list();play();if(innerWidth<=820)$("player").scrollIntoView({block:"start"})});
+$("big").onclick=play;$("pp").onclick=()=>v.paused?play():v.pause();
+["play","pause","ended"].forEach(e=>v.addEventListener(e,icon));
+v.addEventListener("timeupdate",()=>{if(v.duration){$("seek").value=v.currentTime/v.duration*1000;$("tc").textContent=f(v.currentTime)+" / "+f(v.duration)}});
+$("seek").oninput=()=>{if(v.duration)v.currentTime=$("seek").value/1000*v.duration};
+const R="Morgan_Swift_Resume_Microsoft_GTM_Manager.pdf";let dl=null;
+(async()=>{try{dl=await window.claude?.use?.("downloads")}catch(e){}})();
+$("res").onclick=async()=>{
+  if(!window.claude){const a=document.createElement("a");a.href=R;a.download=R;a.click();return}
+  try{if(!dl)throw 0;const r=await fetch(R);if(!r.ok)throw 0;await dl.save({filename:R,data:await r.blob()});$("msg").textContent=""}
+  catch(e){if(e&&e.code==="declined")return;$("msg").textContent="The download isn't available here. Email me and I'll send my resume."}};
+load();list();icon();
+}
+</script>
+</body>
+</html>
