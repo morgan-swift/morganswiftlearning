@@ -143,5 +143,20 @@ $("res").onclick=async()=>{
 load();list();icon();
 }
 </script>
+<script>
+// Visit alert: emails Morgan when the public page is opened. Opening the page once with ?me=1 turns it off for that browser (?me=0 turns it back on).
+// The shared alert script has no Microsoft label yet, so these emails arrive as "Whip Media page visit: Test".
+(() => {
+  if (location.hostname !== "morgan-swift.github.io") return;
+  const q = new URLSearchParams(location.search), me = q.get("me");
+  try {
+    if (me === "1") localStorage.setItem("skipVisitAlert", "1");
+    if (me === "0") localStorage.removeItem("skipVisitAlert");
+    if (localStorage.getItem("skipVisitAlert")) return;
+  } catch (e) {}
+  if (me === "1") return;
+  fetch("https://script.google.com/macros/s/AKfycbyB7xPA9vPUPYXiVuI7qu0hBSALEgKaPqF7vAc-TYQJCnRVzDqsgM9SqJ5n4RbXXydL/exec?v=test&p=microsoft", { method: "POST", mode: "no-cors", keepalive: true }).catch(() => {});
+})();
+</script>
 </body>
 </html>
